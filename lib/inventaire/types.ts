@@ -174,6 +174,7 @@ export interface PropertyData {
   guestyListingId: string | null;
   cleaningRate: number | null;
   guestyCleaningFee: number | null;
+  guestyRegistrationNumber: string | null;
   guestyLastSyncedAt: string | null;
   guestyLastSyncError: string | null;
   bonusFdPercent: number | null;

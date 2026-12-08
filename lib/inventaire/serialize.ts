@@ -177,6 +177,7 @@ export function serializePropertyData(row: any): PropertyData {
     guestyListingId: row.guesty_listing_id,
     cleaningRate: row.cleaning_rate,
     guestyCleaningFee: row.guesty_cleaning_fee,
+    guestyRegistrationNumber: row.guesty_registration_number,
     guestyLastSyncedAt: row.guesty_last_synced_at,
     guestyLastSyncError: row.guesty_last_sync_error,
     bonusFdPercent: row.bonus_fd_percent,

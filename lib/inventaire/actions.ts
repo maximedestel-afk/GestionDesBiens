@@ -17,6 +17,7 @@ import {
   getGuestyCleaningFee,
   getGuestyCleaningRate,
   getGuestyRawCustomFieldDefinitions,
+  getGuestyRegistrationNumber,
   isGuestyConfigured,
   syncAllGuestyCleaningRates,
 } from "./guesty";
@@ -1303,12 +1304,14 @@ export async function refreshGuestyCleaningRate(propertyId: string): Promise<str
 
     const rate = await getGuestyCleaningRate(listingId);
     const fee = await getGuestyCleaningFee(listingId);
+    const registrationNumber = await getGuestyRegistrationNumber(listingId);
 
     await supabase
       .from("property_data")
       .update({
         cleaning_rate: rate,
         guesty_cleaning_fee: fee,
+        guesty_registration_number: registrationNumber,
         guesty_listing_id: listingId,
         guesty_last_synced_at: new Date().toISOString(),
         guesty_last_sync_error: null,
@@ -1316,8 +1319,8 @@ export async function refreshGuestyCleaningRate(propertyId: string): Promise<str
       .eq("property_id", propertyId);
     revalidateProperty(propertyId);
 
-    if (rate !== null || fee !== null) {
-      return `Actualisé depuis Guesty (annonce « ${property.reference} ») : coût du ménage ${rate ?? "non renseigné"}, prix facturé au voyageur ${fee ?? "non renseigné"}.`;
+    if (rate !== null || fee !== null || registrationNumber !== null) {
+      return `Actualisé depuis Guesty (annonce « ${property.reference} ») : coût du ménage ${rate ?? "non renseigné"}, prix facturé au voyageur ${fee ?? "non renseigné"}, numéro d'enregistrement ${registrationNumber ?? "non renseigné"}.`;
     }
 
     // Diagnostic : le fieldId "cleaning_rate" n'a pas été résolu — on
