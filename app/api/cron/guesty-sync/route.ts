@@ -41,7 +41,7 @@ export async function GET(request: Request) {
     );
   }
 
-  for (const { propertyId, listingId, rate, fee, error: syncError } of results) {
+  for (const { propertyId, listingId, rate, fee, registrationNumber, error: syncError } of results) {
     if (!listingId) {
       skipped++;
       continue;
@@ -56,6 +56,7 @@ export async function GET(request: Request) {
         property_id: propertyId,
         cleaning_rate: rate,
         guesty_cleaning_fee: fee,
+        guesty_registration_number: registrationNumber,
         guesty_listing_id: listingId,
         guesty_last_synced_at: now,
         guesty_last_sync_error: null,

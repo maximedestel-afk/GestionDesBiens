@@ -259,7 +259,7 @@ export function DataTab({
       </fieldset>
 
       <fieldset className="card p-5">
-        <legend className="px-1 text-sm font-semibold text-[#1d1d1f]">Ménage (Guesty)</legend>
+        <legend className="px-1 text-sm font-semibold text-[#1d1d1f]">Ménage & Annonce (Guesty)</legend>
         <p className="mt-1 text-[13px] text-[#6e6e73]">
           Valeurs lues depuis l&apos;annonce Guesty dont le nom correspond à la référence de ce bien
           (lecture seule — MGB ne modifie rien côté Guesty). Actualisées automatiquement une fois par
@@ -281,6 +281,14 @@ export function DataTab({
             </label>
             <p className="mt-1 text-[15px] text-[#1d1d1f]">
               {propertyData?.guestyCleaningFee ?? "Non renseigné"}
+            </p>
+          </div>
+          <div>
+            <label className="block text-[12px] font-medium text-[#6e6e73]">
+              Numéro d&apos;enregistrement
+            </label>
+            <p className="mt-1 text-[15px] text-[#1d1d1f]">
+              {propertyData?.guestyRegistrationNumber ?? "Non renseigné"}
             </p>
           </div>
         </div>

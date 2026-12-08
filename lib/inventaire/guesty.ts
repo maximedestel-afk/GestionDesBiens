@@ -263,11 +263,28 @@ export async function getGuestyCleaningFee(listingId: string): Promise<number | 
   return typeof fee !== "undefined" && fee !== null && Number.isFinite(num) ? num : null;
 }
 
+interface RawListingRegistration {
+  registrationNumber?: unknown;
+}
+
+/** Numéro d'enregistrement (meublé de tourisme) — champ standard Guesty,
+ * confirmé comme tel par l'équipe mais jamais vu en conditions réelles
+ * (comme le reste de ce module — voir l'avertissement en tête de
+ * fichier) : le chemin `registrationNumber` est une première tentative, à
+ * ajuster depuis le message d'erreur réel si Guesty le renvoie ailleurs
+ * (ex. imbriqué sous un autre objet). */
+export async function getGuestyRegistrationNumber(listingId: string): Promise<string | null> {
+  const raw = await guestyFetch<RawListingRegistration>(`/listings/${listingId}?fields=registrationNumber`);
+  const value = raw?.registrationNumber;
+  return typeof value === "string" && value.trim() ? value.trim() : null;
+}
+
 export interface GuestyCleaningRateSyncResult {
   propertyId: string;
   listingId: string | null;
   rate: number | null;
   fee: number | null;
+  registrationNumber: string | null;
   error: string | null;
 }
 
@@ -288,19 +305,21 @@ export async function syncAllGuestyCleaningRates(
   for (const property of properties) {
     const listingId = matchGuestyListingId(listings, property.reference);
     if (!listingId) {
-      results.push({ propertyId: property.id, listingId: null, rate: null, fee: null, error: null });
+      results.push({ propertyId: property.id, listingId: null, rate: null, fee: null, registrationNumber: null, error: null });
       continue;
     }
     try {
       const rate = await getGuestyCleaningRate(listingId);
       const fee = await getGuestyCleaningFee(listingId);
-      results.push({ propertyId: property.id, listingId, rate, fee, error: null });
+      const registrationNumber = await getGuestyRegistrationNumber(listingId);
+      results.push({ propertyId: property.id, listingId, rate, fee, registrationNumber, error: null });
     } catch (e) {
       results.push({
         propertyId: property.id,
         listingId,
         rate: null,
         fee: null,
+        registrationNumber: null,
         error: e instanceof Error ? e.message : "Erreur de synchronisation Guesty.",
       });
     }
